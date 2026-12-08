@@ -1,7 +1,7 @@
 
 
 import requests
-
+from pprint import pprint
 
 latitudine = 44.4268
 longitudine = 26.1025
@@ -19,8 +19,9 @@ parametri = {
 
 
 raspuns = requests.get(url, params=parametri)
+print (raspuns.request.url)
 date = raspuns.json()
-
+pprint(date)
 
 temperatura = date["current"]["temperature_2m"]
 
